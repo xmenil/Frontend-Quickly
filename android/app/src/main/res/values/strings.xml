@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Quickly</string>
+    <string name="title_activity_main">Quickly</string>
+    <string name="package_name">pe.quickly.app</string>
+    <string name="custom_url_scheme">pe.quickly.app</string>
+</resources>
