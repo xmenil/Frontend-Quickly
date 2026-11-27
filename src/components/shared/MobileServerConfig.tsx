@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { isNativeMobile, getApiBaseUrl, setCustomServerUrl } from '../../lib/api';
+import { isNativeMobile, getApiBaseUrl, setCustomServerUrl, DEPLOYED_BACKEND_URL } from '../../lib/api';
 import { Server, Wifi, Check, X, RefreshCw } from 'lucide-react';
 
 export const MobileServerConfig: React.FC = () => {
@@ -19,7 +19,7 @@ export const MobileServerConfig: React.FC = () => {
     setStatus('testing');
     try {
       const clean = urlToTest.replace(/\/+$/, '').replace(/\/api\/v1\/?$/, '');
-      const res = await fetch(`${clean}/api/v1/health`, { method: 'GET', signal: AbortSignal.timeout(4000) });
+      const res = await fetch(`${clean}/api/v1/health`, { method: 'GET', signal: AbortSignal.timeout(6000) });
       if (res.ok) {
         setStatus('online');
       } else {
@@ -39,7 +39,7 @@ export const MobileServerConfig: React.FC = () => {
 
   const handleReset = () => {
     setCustomServerUrl(null);
-    setServerUrl('http://192.168.18.3:3000');
+    setServerUrl(DEPLOYED_BACKEND_URL);
     setIsOpen(false);
     window.location.reload();
   };
