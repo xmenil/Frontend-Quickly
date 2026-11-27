@@ -1,10 +1,21 @@
+import { Capacitor } from '@capacitor/core';
+
 let csrfToken: string | null = null;
 let sessionToken: string | null = null;
 
+export const DEPLOYED_BACKEND_URL = 'https://quickly-backend-2b8e.onrender.com';
+
 export function isNativeMobile(): boolean {
   if (typeof window === 'undefined') return false;
-  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } })?.Capacitor;
-  return Boolean(cap?.isNativePlatform?.() || window.location.protocol === 'capacitor:');
+  try {
+    if (Capacitor.isNativePlatform()) return true;
+  } catch {
+    // ignore
+  }
+  return Boolean(
+    window.location.protocol === 'capacitor:' ||
+    (window.location.protocol === 'https:' && window.location.hostname === 'localhost' && !window.location.port)
+  );
 }
 
 /** JSON and media share the same configured API; local prototype overrides are ignored. */
@@ -19,7 +30,7 @@ export function getApiBaseUrl(): string {
     if (custom) return custom.replace(/\/+$/, '').replace(/\/api\/v1\/?$/, '') + '/api/v1';
 
     if (isNativeMobile()) {
-      return 'http://192.168.18.3:3000/api/v1';
+      return `${DEPLOYED_BACKEND_URL}/api/v1`;
     }
   }
 
